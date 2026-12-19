@@ -1,5 +1,7 @@
 # 中文字編碼檢視器
 
+線上使用：https://fnt.refcode.cc/
+
 輸入文字、Unicode 字碼、Base64，或開啟純文字檔，逐字查看 Unicode、UTF-8、UTF-16、Big5、CNS 11643 與 MSSQL 編碼。
 
 - 純靜態頁面，內容只在瀏覽器內處理，不會上傳

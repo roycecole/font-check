@@ -192,7 +192,13 @@
 - 可複製查無對照的字碼，格式為 `'E000','E001','E002'`，可直接用於 SQL 的 `IN`。
 - 不連線資料庫，也不儲存貼上的資料。
 
-### 5.9 匯出
+### 5.9 搜尋與分享
+
+- 正式網址為 `https://fnt.refcode.cc/`，以 canonical 標示。
+- 提供頁面標題、描述、Open Graph、Twitter Card、JSON-LD（WebApplication）、`robots.txt` 與 `sitemap.xml`。
+- 分享圖為 1200 × 630 的 `icons/og.png`，來源為 `tools/og.html`。
+
+### 5.10 匯出
 
 CSV 採 UTF-8 含 BOM，欄位與畫面一致，並加上序號與狀態。以 `=`、`+`、`-`、`@` 開頭的儲存格需跳脫，避免試算表當成公式執行。
 
@@ -282,7 +288,7 @@ gfont/
 
 1. 編碼計算、檔案讀取、對照表、MSSQL、RWD、PWA：已完成可操作版本
 2. 確認畫面與需求後修正
-3. 部署到 HTTPS 網址，在實體手機與其他瀏覽器驗收
+3. 部署到 https://fnt.refcode.cc/ ，在實體手機與其他瀏覽器驗收
 
 ## 參考資料
 

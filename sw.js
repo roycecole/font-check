@@ -1,6 +1,6 @@
 // 由 tools/build-sw.mjs 產生，請勿手動修改。
 const PREFIX = 'gfont-';
-const CACHE = PREFIX + '4f2b563c9e2e';
+const CACHE = PREFIX + 'ed6aeca0f26c';
 const FILES = ["./","index.html","css/style.css","js/encoding.js","js/app.js","data/cns-map.js","manifest.webmanifest","icons/icon.svg","icons/icon-192.png","icons/icon-512.png","icons/maskable-512.png","icons/apple-touch-icon.png"];
 self.addEventListener('install', (e) => e.waitUntil(
   caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' }))))));

@@ -25,7 +25,8 @@ button:hover,.btn:hover{background:var(--zone)}
 .top button,.top .btn{border-color:#ffffffb0;color:#fff}
 .top button:hover{background:#ffffff22}
 .top .btn{background:#fff;color:#1240e0}
-.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;margin-bottom:18px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px}
+.intro{margin:2px 0 20px}
 .work{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px}
 .input{display:flex;flex-direction:column;gap:14px}
 .input.over{outline:3px dashed #fff;outline-offset:8px}

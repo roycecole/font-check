@@ -4,8 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>中文字編碼檢視器</title>
-<meta name="description" content="輸入文字或開啟文字檔，逐字查看 Unicode、UTF-8、Big5、CNS 11643 與 MSSQL 編碼。">
+<title>中文字編碼查詢：Unicode、Big5、CNS 11643、MSSQL｜中文字編碼檢視器</title>
+<meta name="description" content="線上查詢中文字編碼：輸入文字、Unicode 字碼或開啟文字檔，逐字顯示 Unicode、UTF-8、Big5、CNS 11643 與 MSSQL 編碼，並檢查 Big5 缺字與造字。免安裝，內容不會上傳。">
+<link rel="canonical" href="https://fnt.refcode.cc/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="中文字編碼檢視器">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:url" content="https://fnt.refcode.cc/">
+<meta property="og:title" content="中文字編碼檢視器">
+<meta property="og:description" content="線上查詢中文字編碼：輸入文字、Unicode 字碼或開啟文字檔，逐字顯示 Unicode、UTF-8、Big5、CNS 11643 與 MSSQL 編碼，並檢查 Big5 缺字與造字。免安裝，內容不會上傳。">
+<meta property="og:image" content="https://fnt.refcode.cc/icons/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="「國」字與它的 Unicode、UTF-8、Big5、CNS 11643、MSSQL 編碼">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="中文字編碼檢視器">
+<meta name="twitter:description" content="線上查詢中文字編碼：輸入文字、Unicode 字碼或開啟文字檔，逐字顯示 Unicode、UTF-8、Big5、CNS 11643 與 MSSQL 編碼，並檢查 Big5 缺字與造字。免安裝，內容不會上傳。">
+<meta name="twitter:image" content="https://fnt.refcode.cc/icons/og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "中文字編碼檢視器", "url": "https://fnt.refcode.cc/", "description": "線上查詢中文字編碼：輸入文字、Unicode 字碼或開啟文字檔，逐字顯示 Unicode、UTF-8、Big5、CNS 11643 與 MSSQL 編碼，並檢查 Big5 缺字與造字。免安裝，內容不會上傳。", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "browserRequirements": "需要 JavaScript", "inLanguage": "zh-Hant-TW", "isAccessibleForFree": true, "image": "https://fnt.refcode.cc/icons/og.png", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "featureList": ["Unicode、UTF-8、UTF-16 編碼查詢", "Big5（CP950）與 Big5E 編碼查詢", "CNS 11643 全字庫碼查詢", "MSSQL nvarchar 與 varchar 編碼", "Base64 與 SHA 計算", "Big5 缺字與造字檢核"]}</script>
 <meta name="theme-color" content="#1240e0">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
@@ -18,6 +35,7 @@
     <h1>中文字編碼檢視器</h1>
     <button id="install" class="ghost" type="button" hidden>安裝到裝置</button>
   </div>
+  <p class="intro">逐字查詢 Unicode、UTF-8、Big5、CNS 11643 與 MSSQL 編碼，找出 Big5 缺字與造字。</p>
   <div class="work">
     <section class="input" id="drop" aria-label="輸入">
       <div id="typed">
@@ -138,6 +156,7 @@
   </div>
 </footer>
 
+<noscript><p class="band">這個工具需要啟用 JavaScript 才能計算編碼。</p></noscript>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="update" hidden><span>有新版本可用</span><button id="reload" type="button">重新載入</button></div>
 
