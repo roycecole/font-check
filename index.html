@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' file:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>中文字編碼查詢：Unicode、Big5、CNS 11643、MSSQL｜中文字編碼檢視器</title>
 <meta name="description" content="線上查詢中文字編碼：輸入文字、Unicode 字碼或開啟文字檔，逐字顯示 Unicode、UTF-8、Big5、CNS 11643 與 MSSQL 編碼，並檢查 Big5 缺字與造字。免安裝，內容不會上傳。">
 <link rel="canonical" href="https://fnt.refcode.cc/">
@@ -27,7 +27,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=4aeb94137c6f">
 </head>
 <body>
 <header class="band top">
@@ -160,7 +160,7 @@
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="update" hidden><span>有新版本可用</span><button id="reload" type="button">重新載入</button></div>
 
-<script src="js/encoding.js"></script>
-<script src="js/app.js"></script>
+<script src="js/encoding.js?v=4aeb94137c6f"></script>
+<script src="js/app.js?v=4aeb94137c6f"></script>
 </body>
 </html>

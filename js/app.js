@@ -1,5 +1,6 @@
 (function () {
   'use strict';
+  const VERSION = new URL(document.currentScript.src).search; /* 由 tools/build-sw.mjs 寫入 index.html */
   const $ = (id) => document.getElementById(id);
   const MAX = 5 * 1024 * 1024, PAGE = 100;
   const ENC_NAME = { 'utf-8': 'UTF-8', big5: 'Big5（CP950）', 'utf-16le': 'UTF-16 LE', 'utf-16be': 'UTF-16 BE' };
@@ -321,7 +322,7 @@
   /* ---- 對照表 ---- */
   function loadMap() {
     mapState = 'loading';
-    const s = el('script'); s.src = 'data/cns-map.js';
+    const s = el('script'); s.src = 'data/cns-map.js' + VERSION;
     const fail = () => {
       mapState = 'failed'; s.remove();
       const b = el('button', '', '重新載入對照表'); b.type = 'button'; b.onclick = loadMap;
