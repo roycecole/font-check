@@ -1,6 +1,6 @@
 // 由 tools/build-sw.mjs 產生，請勿手動修改。
 const PREFIX = 'gfont-';
-const VERSION = '146d0cd49988';
+const VERSION = '65e60208bb58';
 const CACHE = PREFIX + VERSION;
 const FILES = ["./","index.html","css/style.css","js/encoding.js","js/app.js","data/cns-map.js","manifest.webmanifest","icons/icon.svg","icons/icon-192.png","icons/icon-512.png","icons/maskable-512.png","icons/apple-touch-icon.png"];
 self.addEventListener('install', (e) => e.waitUntil(

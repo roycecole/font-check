@@ -363,7 +363,7 @@
     if (prompt) { prompt.prompt(); await prompt.userChoice; prompt = null; $('install').hidden = true; } else toast('點瀏覽器的「分享」，再選「加入主畫面」');
   });
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-    navigator.serviceWorker.register('sw.js').then((reg) => {
+    navigator.serviceWorker.register('sw.js' + VERSION).then((reg) => {
       const ready = (w) => { $('update').hidden = false; $('reload').onclick = () => w.postMessage('skip'); };
       if (reg.waiting && navigator.serviceWorker.controller) ready(reg.waiting);
       reg.addEventListener('updatefound', () => { const w = reg.installing; w.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) ready(w); }); });
