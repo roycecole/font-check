@@ -1,0 +1,7 @@
+.DS_Store
+.claude/
+node_modules/
+*.log
+.env*
+# 內部對照資料與測試檔請放這裡，不會被提交
+private/

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>中文字編碼檢視器</title>
+<meta name="description" content="輸入文字或開啟文字檔，逐字查看 Unicode、UTF-8、Big5、CNS 11643 與 MSSQL 編碼。">
+<meta name="theme-color" content="#1240e0">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="band top">
+  <div class="bar">
+    <h1>中文字編碼檢視器</h1>
+    <button id="install" class="ghost" type="button" hidden>安裝到裝置</button>
+  </div>
+  <div class="work">
+    <section class="input" id="drop" aria-label="輸入">
+      <div id="typed">
+        <div class="modes" role="radiogroup" aria-label="輸入方式">
+          <label><input type="radio" name="mode" value="text" checked>文字</label>
+          <label><input type="radio" name="mode" value="code">字碼</label>
+          <label><input type="radio" name="mode" value="base64">Base64</label>
+        </div>
+        <label for="text" id="textlabel">輸入或貼上文字，也可以把檔案拖進來</label>
+        <textarea id="text" spellcheck="false" autocomplete="off">國碁堃𠀀€Aあ</textarea>
+      </div>
+      <div id="filebox" hidden>
+        <p class="fname" id="fname"></p>
+      </div>
+      <p id="inwarn" class="warn" role="status" hidden></p>
+      <div id="encbox" hidden>
+        <p id="finfo"></p>
+        <label for="enc">檔案編碼</label>
+        <select id="enc">
+          <option value="auto">自動判斷</option>
+          <option value="utf-8">UTF-8</option>
+          <option value="big5">Big5（CP950）</option>
+          <option value="utf-16le">UTF-16 LE</option>
+          <option value="utf-16be">UTF-16 BE</option>
+        </select>
+        <p id="fwarn" class="warn" hidden></p>
+      </div>
+      <div class="actions">
+        <label class="btn" for="file">選擇檔案</label>
+        <input id="file" type="file" class="sr">
+        <button id="clear" class="ghost" type="button">清除</button>
+      </div>
+      <p class="note">文字與檔案只在這台裝置上處理，不會上傳。</p>
+    </section>
+    <section class="inspect" id="inspect" aria-label="選取的字" aria-live="polite"></section>
+  </div>
+</header>
+
+<main class="band">
+  <section class="sql" aria-labelledby="sqlh">
+    <h2 id="sqlh">整段文字存入 MSSQL</h2>
+    <div class="sizes" id="sizes"></div>
+    <p id="lost"></p>
+  </section>
+
+  <section class="digest" aria-labelledby="digesth">
+    <div class="listbar">
+      <h2 id="digesth">整段內容的 Base64 與 SHA</h2>
+      <div class="filters"><label for="basis">計算依據</label>
+        <select id="basis">
+          <option value="raw" hidden disabled>原始位元組</option>
+          <option value="utf-8">UTF-8</option>
+          <option value="utf-16le">UTF-16 LE（nvarchar）</option>
+          <option value="big5">CP950（varchar）</option>
+        </select></div>
+    </div>
+    <dl id="digest"></dl>
+    <p class="note">編碼不同，結果就不同。選 nvarchar 或 varchar 時，SHA 與 MSSQL 的 HASHBYTES 使用相同的位元組。文字框的換行以 LF 計算。</p>
+  </section>
+
+  <section class="check" aria-labelledby="checkh">
+    <h2 id="checkh">造字對照檢核</h2>
+    <p id="checksum" role="status"></p>
+    <details id="checkbox">
+      <summary>對照資料與結果</summary>
+      <p class="note">貼上資料庫查詢結果，每行依序為 CNS 碼、Unicode。資料只留在這個頁面，關閉後清除。</p>
+      <div class="maps">
+        <div><label for="m17">正式字對照（CNS 碼 → 正式字 Unicode）</label><textarea id="m17" spellcheck="false" placeholder="X0001&#9;5803"></textarea><p id="i17" class="note"></p></div>
+        <div><label for="m19">造字對照（CNS 碼 → 造字 Unicode）</label><textarea id="m19" spellcheck="false" placeholder="X0001&#9;E000"></textarea><p id="i19" class="note"></p></div>
+      </div>
+      <table id="checklist" hidden>
+        <thead><tr><th scope="col">造字</th><th scope="col">字碼</th><th scope="col">結果</th><th scope="col">轉換後</th><th scope="col">CNS 碼</th><th scope="col">依據</th><th scope="col">出現位置</th></tr></thead>
+        <tbody id="checkrows"></tbody>
+      </table>
+      <button id="copymiss" type="button" hidden>複製查無對照的字碼</button>
+    </details>
+  </section>
+
+  <section aria-labelledby="listh">
+    <div class="listbar">
+      <h2 id="listh">逐字編碼</h2>
+      <p id="count" role="status"></p>
+      <div class="filters">
+        <label><input type="checkbox" id="only"> 只看 Big5 缺字</label>
+        <label><input type="checkbox" id="uniq"> 合併重複字</label>
+        <button id="csv" type="button">匯出 CSV</button>
+      </div>
+    </div>
+    <p class="note">點任一編碼可複製，點字可看完整資料。</p>
+    <table id="list">
+      <thead>
+        <tr><th scope="col">字</th><th scope="col">Unicode</th><th scope="col">UTF-8</th><th scope="col">UTF-16 BE</th><th scope="col">Big5</th><th scope="col">CNS 11643</th><th scope="col">MSSQL nvarchar</th><th scope="col">MSSQL varchar</th></tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p id="empty" hidden></p>
+    <button id="more" type="button" hidden></button>
+  </section>
+</main>
+
+<footer class="band foot">
+  <h2>資料來源</h2>
+  <dl>
+    <div><dt>CNS 11643、Big5E</dt>
+      <dd>數位發展部，<a href="https://www.cns11643.gov.tw" target="_blank" rel="noopener noreferrer">CNS11643 中文標準交換碼全字庫</a>（<a href="https://data.gov.tw/dataset/5961" target="_blank" rel="noopener noreferrer">開放資料集</a>）。依<a href="https://data.gov.tw/license" target="_blank" rel="noopener noreferrer">政府資料開放授權條款第 1 版</a>使用。<span id="srcver">對照表載入中。</span></dd></div>
+    <div><dt>Unicode、UTF-8、UTF-16</dt>
+      <dd>由程式依編碼規則直接計算。</dd></div>
+    <div><dt>Big5（CP950）</dt>
+      <dd>依 <a href="https://encoding.spec.whatwg.org/#big5" target="_blank" rel="noopener noreferrer">WHATWG Encoding 標準</a>的 Big5 表，只採用台灣通用範圍，不含香港增補字。造字區依 Windows CP950 對應到 Unicode 私人使用區。</dd></div>
+    <div><dt>MSSQL</dt>
+      <dd>依 Microsoft 文件：<a href="https://learn.microsoft.com/zh-tw/sql/relational-databases/collations/collation-and-unicode-support" target="_blank" rel="noopener noreferrer">定序與 Unicode 支援</a>、<a href="https://learn.microsoft.com/zh-tw/sql/t-sql/functions/nchar-transact-sql" target="_blank" rel="noopener noreferrer">NCHAR</a>。varchar 以 Chinese_Taiwan_Stroke 系列定序（字碼頁 950）計算；SQL Server 有時會改存近似字，而不是 ?。</dd></div>
+  </dl>
+  <div class="font">
+    <p>罕用字顯示成方框或「缺字形」時，可載入從全字庫<a href="https://www.cns11643.gov.tw/downloadList.jsp?ID=2" target="_blank" rel="noopener noreferrer">下載的字型檔</a>（TTF），關閉頁面後失效。</p>
+    <label class="btn" for="fontfile">載入字型檔</label>
+    <input id="fontfile" type="file" class="sr" accept=".ttf,.otf,.ttc" multiple>
+    <span id="fontinfo" role="status"></span>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="update" hidden><span>有新版本可用</span><button id="reload" type="button">重新載入</button></div>
+
+<script src="js/encoding.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
