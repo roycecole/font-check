@@ -27,7 +27,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="css/style.css?v=4aeb94137c6f">
+<link rel="stylesheet" href="css/style.css?v=146d0cd49988">
 </head>
 <body>
 <header class="band top">
@@ -83,8 +83,8 @@
 
   <section class="digest" aria-labelledby="digesth">
     <div class="listbar">
-      <h2 id="digesth">整段內容的 Base64 與 SHA</h2>
-      <div class="filters"><label for="basis">計算依據</label>
+      <h2 id="digesth">整段內容的轉換與 SHA</h2>
+      <div class="filters"><label for="basis">Base64 與 SHA 計算依據</label>
         <select id="basis">
           <option value="raw" hidden disabled>原始位元組</option>
           <option value="utf-8">UTF-8</option>
@@ -93,7 +93,7 @@
         </select></div>
     </div>
     <dl id="digest"></dl>
-    <p class="note">編碼不同，結果就不同。選 nvarchar 或 varchar 時，SHA 與 MSSQL 的 HASHBYTES 使用相同的位元組。文字框的換行以 LF 計算。</p>
+    <p class="note">網址編碼固定使用 UTF-8，英數字等安全字元保留原樣；\u 編碼可用於 JSON 與 JavaScript 字串。Base64 與 SHA 的編碼不同，結果就不同。選 nvarchar 或 varchar 時，SHA 與 MSSQL 的 HASHBYTES 使用相同的位元組。文字框的換行以 LF 計算。</p>
   </section>
 
   <section class="check" aria-labelledby="checkh">
@@ -127,7 +127,7 @@
     <p class="note">點任一編碼可複製，點字可看完整資料。</p>
     <table id="list">
       <thead>
-        <tr><th scope="col">字</th><th scope="col">Unicode</th><th scope="col">UTF-8</th><th scope="col">UTF-16 BE</th><th scope="col">Big5</th><th scope="col">CNS 11643</th><th scope="col">MSSQL nvarchar</th><th scope="col">MSSQL varchar</th></tr>
+        <tr><th scope="col">字</th><th scope="col">Unicode</th><th scope="col">UTF-8</th><th scope="col">UTF-16 BE</th><th scope="col">網址編碼</th><th scope="col">\u 編碼</th><th scope="col">Big5</th><th scope="col">CNS 11643</th><th scope="col">MSSQL nvarchar</th><th scope="col">MSSQL varchar</th></tr>
       </thead>
       <tbody id="rows"></tbody>
     </table>
@@ -160,7 +160,7 @@
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="update" hidden><span>有新版本可用</span><button id="reload" type="button">重新載入</button></div>
 
-<script src="js/encoding.js?v=4aeb94137c6f"></script>
-<script src="js/app.js?v=4aeb94137c6f"></script>
+<script src="js/encoding.js?v=146d0cd49988"></script>
+<script src="js/app.js?v=146d0cd49988"></script>
 </body>
 </html>

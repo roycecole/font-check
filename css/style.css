@@ -116,13 +116,11 @@ tr.on td{background:var(--zone)}
 #update button{color:#fff;border-color:#fff}
 #update button:hover{background:#ffffff22}
 
-@media(max-width:1000px){
- .work{grid-template-columns:minmax(0,1fr);gap:24px}
- textarea{min-height:110px}
+@media(max-width:1180px){
  table,tbody{display:block}thead{display:none}
  tr{display:grid;grid-template-columns:64px repeat(2,minmax(0,1fr));gap:4px 14px;padding:12px 8px;border-bottom:1px solid var(--line)}
  td{display:block;border:0;padding:0}
- td:first-child{grid-row:1/span 4;align-self:start}
+ td:first-child{grid-row:1/span 5;align-self:start}
  td:not(:first-child)::before{content:attr(data-l);display:block;font-size:13px;color:var(--soft)}
  tr.on{background:var(--zone)}tr.on td{background:none}
  .g{width:60px;height:60px;font-size:38px;background:var(--zone)}
@@ -140,5 +138,6 @@ tr.on td{background:var(--zone)}
  #digest>div{grid-template-columns:minmax(0,1fr)}
  .foot dl{grid-template-columns:minmax(0,1fr)}
 }
-@media(min-width:1001px){tr.err td{padding-block:10px}}
+@media(min-width:1181px){tr.err td{padding-block:10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:1000px){.work{grid-template-columns:minmax(0,1fr);gap:24px}#text{min-height:110px}}

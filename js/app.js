@@ -74,6 +74,8 @@
     add('Unicode', (dd) => dd.append(code(d.unicode)));
     add('UTF-8', (dd) => dd.append(code(d.utf8)));
     add('UTF-16 BE', (dd) => dd.append(code(d.utf16)));
+    add('網址編碼', (dd) => dd.append(code(d.url)));
+    add('\\u 編碼', (dd) => dd.append(code(d.escape)));
     add('Big5', (dd) => big5Cell(dd, d));
     add('CNS 11643', (dd) => cnsCell(dd, d));
     add('nvarchar', (dd) => dd.append(code(d.nvarchar)));
@@ -98,13 +100,15 @@
     });
     if (cp < 0) {
       tr.classList.add('err');
-      cell('無法解碼的位元組', (td) => { td.colSpan = 7; td.append(code(rawHex(i)), el('span', 'none', ' 無法解碼，檔案第 ' + (data.offs[i] + 1).toLocaleString() + ' 位元組')); });
+      cell('無法解碼的位元組', (td) => { td.colSpan = 9; td.append(code(rawHex(i)), el('span', 'none', ' 無法解碼，檔案第 ' + (data.offs[i] + 1).toLocaleString() + ' 位元組')); });
       return tr;
     }
     const d = info(i);
     cell('Unicode', (td) => td.append(code(d.unicode)));
     cell('UTF-8', (td) => td.append(code(d.utf8)));
     cell('UTF-16 BE', (td) => td.append(code(d.utf16)));
+    cell('網址編碼', (td) => td.append(code(d.url)));
+    cell('\\u 編碼', (td) => td.append(code(d.escape)));
     cell('Big5', (td) => big5Cell(td, d));
     cell('CNS 11643', (td) => cnsCell(td, d));
     cell('MSSQL nvarchar', (td) => td.append(code(d.nvarchar)));
@@ -220,19 +224,30 @@
   async function digest() {
     const run = ++digestRun, basis = $('basis').value, box = $('digest');
     const line = (k, node) => { const r = el('div'), dd = el('dd'); dd.append(node); r.append(el('dt', '', k), dd); return r; };
+    /* 長內容只顯示開頭，點一下複製全部 */
+    const long = (k, v) => {
+      if (!v) return line(k, el('span', 'note', '沒有內容'));
+      const c = code(v), r = line(k, c);
+      if (v.length > 300) {
+        c.textContent = v.slice(0, 300) + '…'; c.title = `複製完整內容`; c.setAttribute('aria-label', `複製完整的${k}`);
+        r.lastChild.append(el('small', 'note', `共 ${v.length.toLocaleString()} 字元，點一下複製全部`));
+      }
+      return r;
+    };
+    const text = data.n > 200000 ? null : Enc.toText(data);
+    const why = data.n > 200000 ? '超過 20 萬字，不提供整段轉換' : '含有無法解碼的位元組或落單代理碼';
+    const conv = [['網址編碼', text === null ? null : Enc.urlEncode(text)], ['\\u 編碼', text === null ? null : Enc.escapeText(text)]]
+      .map(([k, v]) => v === null ? line(k, el('span', 'none', why)) : long(k, v));
     const { bytes, failed } = basis === 'raw' ? { bytes: raw, failed: 0 } : Enc.toBytes(data, basis);
-    if (failed) { box.replaceChildren(line('無法計算', el('span', 'none', `有 ${failed.toLocaleString()} 字無法以這個編碼表示，請改選其他計算依據。`))); return; }
-    const b64 = Enc.toBase64(bytes), c = code(b64, '');
-    if (b64.length > 300) { c.textContent = b64.slice(0, 300) + '…'; c.title = '複製完整 Base64'; c.setAttribute('aria-label', '複製完整 Base64'); }
-    const rows = [line('Base64', b64 ? c : el('span', 'note', '沒有內容'))];
-    if (b64.length > 300) rows[0].lastChild.append(el('small', 'note', `共 ${b64.length.toLocaleString()} 字元，點一下複製全部`));
+    if (failed) { box.replaceChildren(...conv, line('無法計算', el('span', 'none', `有 ${failed.toLocaleString()} 字無法以這個編碼表示，請改選其他計算依據。`))); return; }
+    const rows = [long('Base64', Enc.toBase64(bytes))];
     if (!window.crypto || !crypto.subtle) rows.push(line('SHA', el('span', 'none', '目前的開啟方式無法計算，請改用 HTTPS 或 localhost。')));
     else for (const a of ['SHA-256', 'SHA-512', 'SHA-384', 'SHA-1']) {
       const h = new Uint8Array(await crypto.subtle.digest(a, bytes));
       if (run !== digestRun) return;
       rows.push(line(a, code(Array.from(h, (x) => x.toString(16).padStart(2, '0')).join(''))));
     }
-    box.replaceChildren(...rows);
+    box.replaceChildren(...conv, ...rows);
   }
   $('basis').addEventListener('change', digest);
 
@@ -299,12 +314,12 @@
 
   $('csv').addEventListener('click', () => {
     const q = (v) => { v = String(v ?? ''); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
-    const out = [['序號', '字', 'Unicode', 'UTF-8', 'UTF-16 BE', 'Big5', 'Big5E', 'CNS 11643', 'MSSQL nvarchar', 'MSSQL varchar', 'MSSQL varchar UTF-8', '次數', '狀態'].map(q).join(',')];
+    const out = [['序號', '字', 'Unicode', 'UTF-8', 'UTF-16 BE', '網址編碼', '\\u 編碼', 'Big5', 'Big5E', 'CNS 11643', 'MSSQL nvarchar', 'MSSQL varchar', 'MSSQL varchar UTF-8', '次數', '狀態'].map(q).join(',')];
     for (const i of view) {
       const cp = data.cps[i];
-      if (cp < 0) { out.push([i + 1, '', '', '', '', '', '', '', '', '', '', 1, '無法解碼：' + rawHex(i) + '，第 ' + (data.offs[i] + 1) + ' 位元組'].map(q).join(',')); continue; }
+      if (cp < 0) { out.push([i + 1, '', '', '', '', '', '', '', '', '', '', '', '', 1, '無法解碼：' + rawHex(i) + '，第 ' + (data.offs[i] + 1) + ' 位元組'].map(q).join(',')); continue; }
       const d = info(i), st = d.uda ? '造字區' : d.big5 ? '' : 'Big5 缺字';
-      out.push([i + 1, nameOf(cp) || d.char, d.unicode, d.utf8, d.utf16, d.big5, d.big5e, d.cns ? d.cns.join('、') : '對照表未載入', d.nvarchar, d.varchar, d.varcharUtf8, counts ? counts.get(cp) : 1, st].map(q).join(','));
+      out.push([i + 1, nameOf(cp) || d.char, d.unicode, d.utf8, d.utf16, d.url, d.escape, d.big5, d.big5e, d.cns ? d.cns.join('、') : '對照表未載入', d.nvarchar, d.varchar, d.varcharUtf8, counts ? counts.get(cp) : 1, st].map(q).join(','));
     }
     const a = el('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + out.join('\r\n')], { type: 'text/csv' })); a.download = '編碼.csv'; a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);

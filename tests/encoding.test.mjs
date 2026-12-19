@@ -91,3 +91,16 @@ test('造字對照檢核', () => {
   assert.equal(c(0x5803).path, '正式字對照直接登錄');
   assert.deepEqual(Enc.parseMapping('E000\tX0001').rows, []); // 欄位順序相反不得誤收
 });
+test('網址編碼與 \\u 編碼', () => {
+  const p = (c) => { const x = Enc.describe(c); return [x.url, x.escape]; };
+  assert.deepEqual(p(0xe000), ['%EE%80%80', '\\ue000']);
+  assert.deepEqual(p(0x20000), ['%F0%A0%80%80', '\\ud840\\udc00']);
+  assert.deepEqual(p(0x41), ['A', '\\u0041']); assert.deepEqual(p(0x20), ['%20', '\\u0020']);
+  assert.deepEqual(p(0xd800), [null, '\\ud800']);
+  const s = 'A "一"\n\\𠀀\u007f&=é';
+  assert.equal(JSON.parse('"' + Enc.escapeText(s) + '"'), s); assert.match(Enc.escapeText(s), /^[\x20-\x7e]+$/);
+  assert.equal(decodeURIComponent(Enc.urlEncode(s)), s); assert.equal(Enc.urlEncode('\ud800'), null);
+  assert.equal(Enc.parseCodes(Enc.describe(0x20000).escape).text, '𠀀');
+  assert.equal(Enc.toText(Enc.fromString('一'.repeat(9000) + '𠀀')), '一'.repeat(9000) + '𠀀');
+  assert.equal(Enc.toText(Enc.decode(Uint8Array.of(0x41, 0xff), 'utf-8', 0)), null);
+});

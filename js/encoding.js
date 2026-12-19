@@ -78,6 +78,21 @@
   const bytesHex = (a, sep = ' ') => a.map((b) => hex(b, 2)).join(sep);
   function sqlLiteral(s) { return "N'" + s.replace(/'/g, "''") + "'"; }
 
+  const escapeUnit = (u) => '\\u' + u.toString(16).padStart(4, '0');
+  /* 整段文字：網址編碼同 encodeURIComponent；\u 跳脫為 JSON 字串內容，ASCII 保留原樣 */
+  function urlEncode(s) { try { return encodeURIComponent(s); } catch { return null; } }
+  function escapeText(s) { return JSON.stringify(s).slice(1, -1).replace(/[\x7f-\uffff]/g, (c) => escapeUnit(c.charCodeAt(0))); }
+  /* 有無法解碼的位元組時回傳 null */
+  function toText(r) {
+    const out = [];
+    for (let i = 0; i < r.n; i += 4096) {
+      const part = r.cps.subarray(i, Math.min(i + 4096, r.n));
+      if (part.includes(-1)) return null;
+      out.push(String.fromCodePoint.apply(null, part));
+    }
+    return out.join('');
+  }
+
   /* 一個碼位的所有編碼；src 為檔案中的原始 Big5 碼（可省略） */
   function describe(cp, src) {
     const bad = isSurrogate(cp);
@@ -90,6 +105,8 @@
       cp, char: bad ? '' : String.fromCodePoint(cp),
       unicode: 'U+' + hex(cp, 4), decimal: String(cp),
       utf8: bad ? null : bytesHex(utf8Bytes(cp)),
+      url: bad ? null : urlEncode(String.fromCodePoint(cp)),
+      escape: units.map(escapeUnit).join(''),
       utf16: units.map((u) => hex(u, 4)).join(' '),
       big5: b < 0 ? null : hex(b, b < 256 ? 2 : 4),
       uda: isUda(b),
@@ -242,6 +259,6 @@
     return { ok: false, path: cns.length ? '有 CNS 碼，但沒有對應的正式字' : '兩份對照都沒有這個字碼', cns, to: [] };
   }
 
-  root.Enc = { parseCodes, parseBase64, toBase64, toBytes, isPua, parseMapping, checkMapping, hex, describe, big5Of, isUda, udaToUnicode, isSurrogate, loadCns, fromString, decode, detect, bomLength, sqlSummary, sqlLiteral,
+  root.Enc = { urlEncode, escapeText, toText, parseCodes, parseBase64, toBase64, toBytes, isPua, parseMapping, checkMapping, hex, describe, big5Of, isUda, udaToUnicode, isSurrogate, loadCns, fromString, decode, detect, bomLength, sqlSummary, sqlLiteral,
     cnsReady: () => !!cnsMap, _table: () => { buildBig5(); return toUni; } };
 })(typeof window === 'undefined' ? globalThis : window);
