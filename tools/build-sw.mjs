@@ -3,7 +3,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 const root = new URL('../', import.meta.url);
-const files = ['index.html', 'css/style.css', 'js/encoding.js', 'js/app.js', 'data/cns-map.js', 'manifest.webmanifest',
+const files = ['index.html', 'css/style.css', 'js/theme.js', 'js/encoding.js', 'js/app.js', 'data/cns-map.js', 'manifest.webmanifest',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png'];
 const h = createHash('sha256');
 const page = new URL('index.html', root);

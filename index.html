@@ -27,13 +27,22 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="css/style.css?v=65e60208bb58">
+<script src="js/theme.js?v=bc2852564dbe"></script>
+<link rel="stylesheet" href="css/style.css?v=bc2852564dbe">
 </head>
 <body>
 <header class="band top">
   <div class="bar">
     <h1>中文字編碼檢視器</h1>
-    <button id="install" class="ghost" type="button" hidden>安裝到裝置</button>
+    <div class="tools">
+      <label class="sr" for="theme">外觀</label>
+      <select id="theme" autocomplete="off">
+        <option value="auto">外觀：跟隨系統</option>
+        <option value="light">外觀：淺色</option>
+        <option value="dark">外觀：深色</option>
+      </select>
+      <button id="install" class="ghost" type="button" hidden>安裝到裝置</button>
+    </div>
   </div>
   <p class="intro">逐字查詢 Unicode、UTF-8、Big5、CNS 11643 與 MSSQL 編碼，找出 Big5 缺字與造字。</p>
   <div class="work">
@@ -160,7 +169,7 @@
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="update" hidden><span>有新版本可用</span><button id="reload" type="button">重新載入</button></div>
 
-<script src="js/encoding.js?v=65e60208bb58"></script>
-<script src="js/app.js?v=65e60208bb58"></script>
+<script src="js/encoding.js?v=bc2852564dbe"></script>
+<script src="js/app.js?v=bc2852564dbe"></script>
 </body>
 </html>
